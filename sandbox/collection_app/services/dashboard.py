@@ -25,8 +25,8 @@ def get_dashboard_summary(
         .all()
     )
 
-    # Intentional Bug A: includes 'reversed' payments alongside 'settled' payments.
-    included_statuses = ("settled", "reversed")
+    # Only settled payments should be included in daily collected totals.
+    included_statuses = ("settled",)
     collected_rows = [r for r in rows if r.status in included_statuses]
     pending_rows = [r for r in rows if r.status == "pending"]
     reversed_rows = [r for r in rows if r.status == "reversed"]
